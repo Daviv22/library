@@ -1,18 +1,20 @@
 const myLibrary = []
 
 class Book {
-    constructor(title, autor, numberOfPages) {
+    constructor(title, autor, numberOfPages, categories) {
         this.id = crypto.randomUUID();
         this.title = title;
         this.autor = autor;
         this.numberOfPages = numberOfPages;
-        this.readPages = 0;
+        this.pagesRead = 0;
         this.isFinished = false;
+        this.isFavorite = false;
+        this.categories = categories;
     }
 }
 
-function addBook(title, autor, numberOfPages) {
-    const newBook = new Book(title, autor, numberOfPages);
+function addBook(title, autor, numberOfPages, categories) {
+    const newBook = new Book(title, autor, numberOfPages, categories);
     myLibrary.push(newBook);
     return newBook
 }
