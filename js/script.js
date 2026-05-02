@@ -1,5 +1,7 @@
 const myLibrary = []
 
+const body = document.getElementById('body')
+
 class Book {
     constructor(title, autor, numberOfPages, categories) {
         this.id = crypto.randomUUID();
@@ -17,4 +19,35 @@ function addBook(title, autor, numberOfPages, categories) {
     const newBook = new Book(title, autor, numberOfPages, categories);
     myLibrary.push(newBook);
     return newBook
+}
+
+function createAddBookModal() {
+
+    const modal = document.createElement('div');
+    modal.classList.add('modal');
+    const modalBody = document.createElement('div');
+    modalBody.classList.add('modal-body');
+
+    modal.append(modalBody);
+
+    const modalTop = document.createElement('div');
+    modalTop.classList.add('modal-top');
+
+    const title = document.createElement('h2');
+    title.classList.add('text-xl', 'font-bold');
+    title.textContent = 'Adicionar Livro';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.classList.add('p-2', 'hover:bg-gray-100', 'rounded-full', 'transition-colors', 'hover:cursor-pointer');
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`
+    closeBtn.innerHTML = icon;
+
+    closeBtn.onclick = function() {
+        modal.remove();
+    }
+
+    modalTop.append(title, closeBtn);
+    modalBody.append(modalTop);
+
+    body.append(modal)
 }
