@@ -49,5 +49,24 @@ function createAddBookModal() {
     modalTop.append(title, closeBtn);
     modalBody.append(modalTop);
 
+    const modalForm = document.createElement('form');
+    modalForm.classList.add('p-6', 'space-y-4');
+
+    const titleInputDiv = document.createElement('div');
+
+    const titleLabel = document.createElement('label');
+    titleLabel.classList.add('label', 'mb-1');
+    titleLabel.textContent = 'Título *';
+
+    const titleInput = document.createElement('input');
+    titleInput.classList.add('title-input');
+    titleInput.type = 'text';
+    titleInput.required = true;
+    titleInput.placeholder = "Digite o título do livro";
+
+    titleInputDiv.append(titleLabel, titleInput)
+    modalForm.append(titleInputDiv);
+    modalBody.append(modalForm);
+
     body.append(modal)
 }
