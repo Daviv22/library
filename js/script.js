@@ -1,3 +1,11 @@
+import { createAddBookModal } from './addBookModal.js';
+
+const btnAddBook = document.getElementById('btn-add-book');
+
+btnAddBook.addEventListener('click', () => {
+    createAddBookModal();
+})
+
 const myLibrary = []
 
 const body = document.getElementById('body')
