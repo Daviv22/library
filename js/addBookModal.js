@@ -1,4 +1,4 @@
-export function createAddBookModal() {
+export function createAddBookModal(categories) {
     const modal = document.createElement('div');
     modal.classList.add('modal');
 
@@ -6,7 +6,7 @@ export function createAddBookModal() {
     modalBox.classList.add('modal-body');
     modal.append(modalBox);
 
-    const form = createForm();
+    const form = createForm(categories);
     const header = createHeader(modal, form);
     modalBox.append(header);
     modalBox.append(form);
@@ -41,7 +41,7 @@ function createHeader(modal, form) {
     return header;
 }
 
-function createForm () {
+function createForm (categories) {
     const form = document.createElement('form');
     form.className = 'p-6 space-y-4';
     form.method = 'post';
@@ -50,7 +50,7 @@ function createForm () {
     form.append(createInputField('Título', 'title', 'text', 'Digite o título do livro', true, 'text-input'));
     form.append(createInputField('Autor', 'author', 'text', 'Digite o nome do autor', true, 'text-input'));
     form.append(createInputField('Livro', 'livro', 'file', '', true, 'pdf-input'))
-    form.append(createCategoriesSection(['oi', 'teste', 'nsei']))
+    form.append(createCategoriesSection(categories))
     form.append(createSubmitButton())
     return form;
 }
