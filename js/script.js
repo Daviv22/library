@@ -4,7 +4,12 @@ const btnAddBook = document.getElementById('btn-add-book');
 
 let categories = ['Fantasia', 'História', 'Biografia']
 
-const bookModal = createAddBookModal(categories)
+const bookModal = createAddBookModal({
+    categories: categories,
+    onSubmit: (novoLivro) => {
+        console.log('Livro criado:', novoLivro);
+    }
+});
 
 btnAddBook.addEventListener('click', () => {
     document.body.append(bookModal);
@@ -12,13 +17,13 @@ btnAddBook.addEventListener('click', () => {
 
 const myLibrary = []
 
-const body = document.getElementById('body')
 
-class Book {
-    constructor(title, author, numberOfPages, categories) {
+export class Book {
+    constructor(title, author, file, numberOfPages, categories) {
         this.id = crypto.randomUUID();
         this.title = title;
         this.author = author;
+        this.file = file;
         this.numberOfPages = numberOfPages;
         this.pagesRead = 0;
         this.isFinished = false;
