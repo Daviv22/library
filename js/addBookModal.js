@@ -1,54 +1,124 @@
 export function createAddBookModal() {
-
     const modal = document.createElement('div');
     modal.classList.add('modal');
-    const modalBody = document.createElement('div');
-    modalBody.classList.add('modal-body');
 
-    modal.append(modalBody);
-    const modalTop = createModalTop(modal);
-    modalBody.append(modalTop);
+    const modalBox = document.createElement('div');
+    modalBox.classList.add('modal-body');
+    modal.append(modalBox);
 
-    const modalForm = document.createElement('form');
-    modalForm.classList.add('p-6', 'space-y-4');
+    const form = createForm();
+    const header = createHeader(modal, form);
+    modalBox.append(header);
+    modalBox.append(form);
 
-    const titleInputDiv = document.createElement('div');
-
-    const titleLabel = document.createElement('label');
-    titleLabel.classList.add('label', 'mb-1');
-    titleLabel.textContent = 'Título *';
-
-    const titleInput = document.createElement('input');
-    titleInput.classList.add('title-input');
-    titleInput.type = 'text';
-    titleInput.required = true;
-    titleInput.placeholder = "Digite o título do livro";
-
-    titleInputDiv.append(titleLabel, titleInput)
-    modalForm.append(titleInputDiv);
-    modalBody.append(modalForm);
-
-    body.append(modal)
+    return modal;
 }
 
-function createModalTop (modal) {
-    const modalTop = document.createElement('div');
-    modalTop.classList.add('modal-top');
+function createHeader(modal, form) {
+    const header = document.createElement('div');
+    header.classList.add('modal-top');
 
     const title = document.createElement('h2');
-    title.classList.add('text-xl', 'font-bold');
+    title.className = 'text-xl font-bold';
     title.textContent = 'Adicionar Livro';
 
     const closeBtn = document.createElement('button');
-    closeBtn.classList.add('p-2', 'hover:bg-gray-100', 'rounded-full', 'transition-colors', 'hover:cursor-pointer');
-    const icon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`
-    closeBtn.innerHTML = icon;
-
+    closeBtn.className = 'p-2 hover:bg-gray-100 rounded-full transition-colors hover:cursor-pointer';
+    closeBtn.type = 'button';
     closeBtn.onclick = function() {
         modal.remove();
+        form.reset()
     }
 
-    modalTop.append(title, closeBtn);
+    closeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" width="24" height="24" 
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                          </svg>`;
 
-    return modalTop;
+    header.append(title, closeBtn);
+
+    return header;
+}
+
+function createForm () {
+    const form = document.createElement('form');
+    form.className = 'p-6 space-y-4';
+    form.method = 'post';
+    form.enctype = 'multipart/form-data';
+
+    form.append(createInputField('Título', 'title', 'text', 'Digite o título do livro', true, 'text-input'));
+    form.append(createInputField('Autor', 'author', 'text', 'Digite o nome do autor', true, 'text-input'));
+    form.append(createInputField('Livro', 'livro', 'file', '', true, 'pdf-input'))
+    form.append(createCategoriesSection(['oi', 'teste', 'nsei']))
+    form.append(createSubmitButton())
+    return form;
+}
+
+// Função auxiliar para criar os campos de input de texto/pdf
+function createInputField(labelText, inputName, inputType, placeholder, isRequired = false, cssClass) {
+    const wrapper = document.createElement('div');
+
+    const label = document.createElement('label');
+    label.classList.add('label', 'mb-1');
+    label.textContent = labelText + (isRequired ? ' *' : '');
+    wrapper.append(label);
+
+    const input = document.createElement('input');
+    input.type = inputType;
+    input.name = inputName;
+    input.required = isRequired;
+    input.placeholder = placeholder;
+    input.classList.add(cssClass);
+    input.accept = (inputType === 'file' ? 'application/pdf' : 'text/plain');
+    wrapper.append(input);
+
+    return wrapper;
+}
+
+function createCategoriesSection (availableCategories) {
+    const categoriesWrapper = document.createElement('div');
+
+    const categoriesLabel = document.createElement('label');
+    categoriesLabel.className = 'block text-sm font-medium text-gray-700 mb-2';
+    categoriesLabel.textContent = 'Categorias';
+    categoriesWrapper.append(categoriesLabel);
+
+    const categoriesContainer = document.createElement('div');
+    categoriesContainer.className = 'flex flex-wrap gap-2';
+
+    availableCategories.forEach(category => {
+        const catBtn = document.createElement('button');
+        catBtn.type = 'button';
+        catBtn.classList.add('category-button', 'category-btn');
+        catBtn.textContent = category;
+        catBtn.dataset.category = category;
+
+        // Lógica visual de toggle usando classes do Tailwind
+        catBtn.addEventListener('click', () => {
+            catBtn.classList.toggle('active');
+            if (catBtn.classList.contains('active')) {
+                catBtn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                catBtn.classList.add('bg-blue-600', 'text-white');
+            } else {
+                catBtn.classList.remove('bg-blue-600', 'text-white');
+                catBtn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            }
+        });
+
+        categoriesContainer.append(catBtn);
+    });
+
+    categoriesWrapper.append(categoriesContainer);
+
+    return categoriesWrapper;
+}
+
+function createSubmitButton() {
+    const submitBtn = document.createElement('button');
+    submitBtn.type = 'submit';
+    submitBtn.className = 'w-full px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors';
+    submitBtn.textContent = 'Adicionar';
+
+    return submitBtn;
 }
