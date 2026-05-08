@@ -1,3 +1,5 @@
+import { extractBookData } from "./pdfManager.js";
+
 export function createAddBookModal({ categories, onSubmit }) {
     const modal = document.createElement('dialog');
     modal.classList.add('modal');
@@ -51,35 +53,45 @@ function createForm (categories, onSubmit, modal) {
     form.method = 'post';
     form.enctype = 'multipart/form-data';
 
-    form.append(createInputField('Título', 'title', 'text', 'Digite o título do livro', true, 'text-input'));
-    form.append(createInputField('Autor', 'author', 'text', 'Digite o nome do autor', true, 'text-input'));
-    form.append(createInputField('Livro', 'file', 'file', '', true, 'pdf-input'))
+    form.append(createInputField('Título', 'title', 'input_title', 'text', 'Digite o título do livro', true, 'text-input'));
+    form.append(createInputField('Autor', 'author', 'input_author', 'text', 'Digite o nome do autor', true, 'text-input'));
+    form.append(createInputField('Livro', 'file', 'input_file', 'file', '', true, 'pdf-input'))
     form.append(createCategoriesSection(categories))
     form.append(createSubmitButton())
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async function(e) {
         e.preventDefault();
 
-        // Captura os dados no momento do envio de forma Vanilla
-        const formData = new FormData(form);
-        const selectedCategories = Array.from(form.querySelectorAll('.category-btn.active'))
-            .map(btn => btn.dataset.category);
+        const fileInput = document.getElementById('input_file');
+        const file = fileInput.files[0];
 
-        const rawData = {
-            title: formData.get('title'),
-            author: formData.get('author'),
-            file: formData.get('file'),
-            categories: selectedCategories,
+        if (file) {
+            // Extrai os metadados
+            const pdfData = await extractBookData(file);
+
+            // Captura os dados no momento do envio de forma Vanilla
+            const formData = new FormData(form);
+            const selectedCategories = Array.from(form.querySelectorAll('.category-btn.active'))
+                .map(btn => btn.dataset.category);
+
+            const rawData = {
+                cover_image: pdfData.cover_image,
+                title: formData.get('title'),
+                author: formData.get('author'),
+                file: formData.get('file'),
+                categories: selectedCategories,
+                numberOfPages: pdfData.total_pages,
+            }
+
+            onSubmit(rawData);
+            modal.close();
         }
-
-        onSubmit(rawData);
-        modal.close();
     });
     return form;
 }
 
 // Função auxiliar para criar os campos de input de texto/pdf
-function createInputField(labelText, inputName, inputType, placeholder, isRequired = false, cssClass) {
+function createInputField(labelText, inputName, id, inputType, placeholder, isRequired = false, cssClass) {
     const wrapper = document.createElement('div');
 
     const label = document.createElement('label');
@@ -90,6 +102,7 @@ function createInputField(labelText, inputName, inputType, placeholder, isRequir
     const input = document.createElement('input');
     input.type = inputType;
     input.name = inputName;
+    input.id = id;
     input.required = isRequired;
     input.placeholder = placeholder;
     input.classList.add(cssClass);
