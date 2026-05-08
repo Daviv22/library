@@ -8,8 +8,13 @@ export function createAddBookModal({ categories, onSubmit }) {
 
     const form = createForm(categories, onSubmit, modal);
     const header = createHeader(modal, form);
-    modalBox.append(header);
-    modalBox.append(form);
+    modalBox.append(header, form);
+
+    modal.addEventListener('mousedown', (e) => {
+        if (e.target === modal) {
+            modal.close();
+        }
+    });
 
     return modal;
 }
