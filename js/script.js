@@ -1,25 +1,11 @@
 import { createAddBookModal } from './addBookModal.js';
 
 const btnAddBook = document.getElementById('btn-add-book');
-
+const myLibrary = []
 let categories = ['Fantasia', 'História', 'Biografia']
 
-const bookModal = createAddBookModal({
-    categories: categories,
-    onSubmit: (novoLivro) => {
-        console.log('Livro criado:', novoLivro);
-    }
-});
-
-btnAddBook.addEventListener('click', () => {
-    document.body.append(bookModal);
-})
-
-const myLibrary = []
-
-
-export class Book {
-    constructor(title, author, file, numberOfPages, categories) {
+class Book {
+    constructor({title, author, file, numberOfPages = 0, categories}) {
         this.id = crypto.randomUUID();
         this.title = title;
         this.author = author;
@@ -32,8 +18,15 @@ export class Book {
     }
 }
 
-function addBook(title, autor, numberOfPages, categories) {
-    const newBook = new Book(title, autor, numberOfPages, categories);
-    myLibrary.push(newBook);
-    return newBook
-}
+
+btnAddBook.addEventListener('click', () => {
+    const modal = createAddBookModal({
+        categories: categories,
+        onSubmit: (data) => {
+            const newBook = new Book(data);
+            myLibrary.push(newBook);
+            console.log(myLibrary);
+        }
+    });
+    document.body.append(modal)
+})

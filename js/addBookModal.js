@@ -1,5 +1,3 @@
-import { Book } from "./script.js";
-
 export function createAddBookModal({ categories, onSubmit }) {
     const modal = document.createElement('div');
     modal.classList.add('modal');
@@ -51,7 +49,7 @@ function createForm (categories, onSubmit, modal) {
 
     form.append(createInputField('Título', 'title', 'text', 'Digite o título do livro', true, 'text-input'));
     form.append(createInputField('Autor', 'author', 'text', 'Digite o nome do autor', true, 'text-input'));
-    form.append(createInputField('Livro', 'livro', 'file', '', true, 'pdf-input'))
+    form.append(createInputField('Livro', 'file', 'file', '', true, 'pdf-input'))
     form.append(createCategoriesSection(categories))
     form.append(createSubmitButton())
 
@@ -63,9 +61,14 @@ function createForm (categories, onSubmit, modal) {
         const selectedCategories = Array.from(form.querySelectorAll('.category-btn.active'))
             .map(btn => btn.dataset.category);
 
-        const bookData = new Book(formData.get('title'), formData.get('author'), formData.get('livro'), 50, selectedCategories)
+        const rawData = {
+            title: formData.get('title'),
+            author: formData.get('author'),
+            file: formData.get('file'),
+            categories: selectedCategories,
+        }
 
-        onSubmit(bookData);
+        onSubmit(rawData);
         modal.remove();
     });
     return form;
