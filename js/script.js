@@ -25,8 +25,14 @@ btnAddBook.addEventListener('click', () => {
         onSubmit: (data) => {
             const newBook = new Book(data);
             myLibrary.push(newBook);
-            console.log(myLibrary);
+            modal.close();
         }
     });
-    document.body.append(modal)
+
+    document.body.append(modal);
+    modal.showModal();
+
+    modal.addEventListener('close', () => {
+        modal.remove();
+    });
 })

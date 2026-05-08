@@ -1,5 +1,5 @@
 export function createAddBookModal({ categories, onSubmit }) {
-    const modal = document.createElement('div');
+    const modal = document.createElement('dialog');
     modal.classList.add('modal');
 
     const modalBox = document.createElement('div');
@@ -26,7 +26,7 @@ function createHeader(modal, form) {
     closeBtn.className = 'p-2 hover:bg-gray-100 rounded-full transition-colors hover:cursor-pointer';
     closeBtn.type = 'button';
     closeBtn.onclick = function() {
-        modal.remove();
+        modal.close();
     }
 
     closeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" width="24" height="24" 
@@ -68,7 +68,7 @@ function createForm (categories, onSubmit, modal) {
         }
 
         onSubmit(rawData);
-        modal.remove();
+        modal.close();
     });
     return form;
 }
