@@ -63,7 +63,7 @@ function createForm (categories, onSubmit, modal) {
         const selectedCategories = Array.from(form.querySelectorAll('.category-btn.active'))
             .map(btn => btn.dataset.category);
 
-        const bookData = new Book(formData.get('title'), formData.get('author'), formData.get('livro'), 50, 0, false, false, selectedCategories)
+        const bookData = new Book(formData.get('title'), formData.get('author'), formData.get('livro'), 50, selectedCategories)
 
         onSubmit(bookData);
         modal.remove();
