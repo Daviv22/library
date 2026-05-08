@@ -19,7 +19,7 @@ export function createAddBookModal({ categories, onSubmit }) {
     return modal;
 }
 
-function createHeader(modal, form) {
+function createHeader(modal) {
     const header = document.createElement('div');
     header.classList.add('modal-top');
 
