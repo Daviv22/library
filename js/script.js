@@ -1,12 +1,14 @@
 import { createAddBookModal } from './addBookModal.js';
+import { createBookCard } from './bookCard.js';
 
 const btnAddBook = document.getElementById('btn-add-book');
-const myLibrary = []
+let myLibrary = []
 let categories = ['Fantasia', 'História', 'Biografia']
 
 class Book {
-    constructor({title, author, file, numberOfPages = 0, categories}) {
+    constructor({title, cover_image, author, file, numberOfPages = 0, categories}) {
         this.id = crypto.randomUUID();
+        this.cover_image = cover_image;
         this.title = title;
         this.author = author;
         this.file = file;
@@ -18,6 +20,60 @@ class Book {
     }
 }
 
+const atualizarPaginas = (id, newPages) => {
+    myLibrary = myLibrary.map(l => {
+        if (l.id === id) {
+            return {
+                ...l,
+                pagesRead: newPages,
+                isFinished: newPages >= l.numberOfPages
+            };
+        }
+        return l;
+    });
+    renderizarLivros();
+};
+
+function renderizarLivros() {
+    const container = document.getElementById('grid-livros');
+
+    // Limpa o que tem lá (evita duplicar)
+    container.replaceChildren();
+
+    myLibrary.forEach(book => {
+        // Aqui usamos a função que criamos antes!
+        const card = createBookCard(book, {
+            onToggleFavorite: (id) => gerenciarFavorito(id),
+            onDelete: (id) => deletarLivro(id),
+            onUpdatePages: (id, newPages) => atualizarPaginas(id, newPages),
+        });
+
+        container.append(card);
+    });
+}
+
+const gerenciarFavorito = (id) => {
+    console.log(`Livro ${id} foi favoritado!`);
+    myLibrary = myLibrary.map(livro => {
+        if (livro.id === id) {
+            return { ...livro, isFavorite: !livro.isFavorite };
+        }
+        return livro;
+    });
+
+    // 2. Atualiza a tela
+    renderizarLivros();
+};
+
+const deletarLivro = (id) => {
+    if(confirm('Are you sure?')){
+        console.log(`Livro ${id} removido.`);
+        myLibrary = myLibrary.filter(livro => livro.id !== id);
+
+        // 2. Atualiza a tela para mostrar a lista nova
+        renderizarLivros();
+    }
+}
 
 btnAddBook.addEventListener('click', () => {
     const modal = createAddBookModal({
@@ -25,6 +81,7 @@ btnAddBook.addEventListener('click', () => {
         onSubmit: (data) => {
             const newBook = new Book(data);
             myLibrary.push(newBook);
+            renderizarLivros();
         }
     });
 
