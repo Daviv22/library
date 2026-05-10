@@ -1,6 +1,5 @@
-/**
- * Cria o Card do Livro
- */
+import { openPdf } from './pdfManager.js';
+
 export function createBookCard(book, { onToggleFavorite, onDelete, onUpdatePages }) {
     const card = document.createElement('div');
     card.classList.add('bg-white', 'rounded-lg', 'shadow-md', 'hover:shadow-xl', 'transition-shadow', 'duration-300', 'overflow-hidden');
@@ -64,8 +63,9 @@ function createCardContent(book, progress, onUpdatePages) {
 
     // Título e Autor
     const title = document.createElement('h3');
-    title.classList.add('font-bold', 'text-lg', 'mb-1', 'line-clamp-2');
+    title.classList.add('font-bold', 'text-lg', 'mb-1', 'line-clamp-2', 'hover:cursor-pointer');
     title.textContent = book.title;
+    title.addEventListener('click', () => openPdf(book));
 
     const author = document.createElement('p');
     author.classList.add('text-gray-600', 'text-sm', 'mb-3');

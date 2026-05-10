@@ -29,3 +29,9 @@ export async function extractBookData(file) {
         cover_image: coverBase64
     };
 }
+
+export function openPdf(book) {
+    const fileURL = URL.createObjectURL(book.file);
+    window.open(fileURL, '_blank');
+    setTimeout(() => URL.revokeObjectURL(fileURL), 10000);
+}
