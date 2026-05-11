@@ -2,9 +2,9 @@ import { createAddBookModal } from './addBookModal.js';
 import { createBookCard } from './bookCard.js';
 
 const btnAddBook = document.getElementById('btn-add-book');
-const dadosSalvos = localStorage.getItem('minhaBiblioteca');
-let myLibrary = dadosSalvos ? JSON.parse(dadosSalvos) : [];
-renderizarLivros();
+
+let myLibrary = []
+
 let categories = ['Fantasia', 'História', 'Biografia']
 
 class Book {
@@ -22,10 +22,6 @@ class Book {
     }
 }
 
-function salvarNoLocalStorage() {
-    localStorage.setItem('minhaBiblioteca', JSON.stringify(myLibrary));
-}
-
 const atualizarPaginas = (id, newPages) => {
     myLibrary = myLibrary.map(l => {
         if (l.id === id) {
@@ -37,7 +33,6 @@ const atualizarPaginas = (id, newPages) => {
         }
         return l;
     });
-    salvarNoLocalStorage();
     renderizarLivros();
 };
 
@@ -65,7 +60,6 @@ const gerenciarFavorito = (id) => {
         if (livro.id === id) return { ...livro, isFavorite: !livro.isFavorite };
         return livro;
     });
-    salvarNoLocalStorage();
     renderizarLivros();
 };
 
@@ -73,7 +67,6 @@ const deletarLivro = (id) => {
     if(confirm('Are you sure?')){
         console.log(`Livro ${id} removido.`);
         myLibrary = myLibrary.filter(livro => livro.id !== id);
-        salvarNoLocalStorage();
         renderizarLivros();
     }
 }
