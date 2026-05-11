@@ -1,29 +1,13 @@
 import { createAddBookModal } from './addBookModal.js';
 import { createBookCard } from './bookCard.js';
+import { Book, Library } from './dataStructures.js';
 
 const btnAddBook = document.getElementById('btn-add-book');
-
-let myLibrary = []
-
+const myLibrary = new Library();
 let categories = ['Fantasia', 'História', 'Biografia']
 
-class Book {
-    constructor({title, cover_image, author, file, numberOfPages = 0, categories}) {
-        this.id = crypto.randomUUID();
-        this.cover_image = cover_image;
-        this.title = title;
-        this.author = author;
-        this.file = file;
-        this.numberOfPages = numberOfPages;
-        this.pagesRead = 0;
-        this.isFinished = false;
-        this.isFavorite = false;
-        this.categories = categories;
-    }
-}
-
 const atualizarPaginas = (id, newPages) => {
-    myLibrary = myLibrary.map(l => {
+    myLibrary.books = myLibrary.books.map(l => {
         if (l.id === id) {
             return {
                 ...l,
@@ -42,7 +26,7 @@ function renderizarLivros() {
     // Limpa o que tem lá (evita duplicar)
     container.replaceChildren();
 
-    myLibrary.forEach(book => {
+    myLibrary.books.forEach(book => {
         // Aqui usamos a função que criamos antes!
         const card = createBookCard(book, {
             onToggleFavorite: (id) => gerenciarFavorito(id),
@@ -56,7 +40,7 @@ function renderizarLivros() {
 
 const gerenciarFavorito = (id) => {
     console.log(`Livro ${id} foi favoritado!`);
-    myLibrary = myLibrary.map(livro => {
+    myLibrary.books = myLibrary.books.map(livro => {
         if (livro.id === id) return { ...livro, isFavorite: !livro.isFavorite };
         return livro;
     });
@@ -66,7 +50,7 @@ const gerenciarFavorito = (id) => {
 const deletarLivro = (id) => {
     if(confirm('Are you sure?')){
         console.log(`Livro ${id} removido.`);
-        myLibrary = myLibrary.filter(livro => livro.id !== id);
+        myLibrary.books = myLibrary.books.filter(livro => livro.id !== id);
         renderizarLivros();
     }
 }
@@ -76,7 +60,7 @@ btnAddBook.addEventListener('click', () => {
         categories: categories,
         onSubmit: (data) => {
             const newBook = new Book(data);
-            myLibrary.push(newBook);
+            myLibrary.addBook(newBook);
             renderizarLivros();
         }
     });
