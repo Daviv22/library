@@ -6,20 +6,6 @@ const btnAddBook = document.getElementById('btn-add-book');
 const myLibrary = new Library();
 let categories = ['Fantasia', 'História', 'Biografia']
 
-const atualizarPaginas = (id, newPages) => {
-    myLibrary.books = myLibrary.books.map(l => {
-        if (l.id === id) {
-            return {
-                ...l,
-                pagesRead: newPages,
-                isFinished: newPages >= l.numberOfPages
-            };
-        }
-        return l;
-    });
-    renderizarLivros();
-};
-
 function renderizarLivros() {
     const container = document.getElementById('grid-livros');
 
@@ -27,30 +13,30 @@ function renderizarLivros() {
     container.replaceChildren();
 
     myLibrary.books.forEach(book => {
-        // Aqui usamos a função que criamos antes!
+
         const card = createBookCard(book, {
-            onToggleFavorite: (id) => gerenciarFavorito(id),
-            onDelete: (id) => deletarLivro(id),
-            onUpdatePages: (id, newPages) => atualizarPaginas(id, newPages),
+            onToggleFavorite: () => gerenciarFavorito(book),
+            onDelete: () => deletarLivro(book),
+            onUpdatePages: (newPages) => {
+                book.editReadPages(newPages);
+                renderizarLivros();
+            },
         });
 
         container.append(card);
     });
 }
 
-const gerenciarFavorito = (id) => {
-    console.log(`Livro ${id} foi favoritado!`);
-    myLibrary.books = myLibrary.books.map(livro => {
-        if (livro.id === id) return { ...livro, isFavorite: !livro.isFavorite };
-        return livro;
-    });
+const gerenciarFavorito = (book) => {
+    console.log(`Livro ${book.title} foi favoritado!`);
+    book.toggleFavorite();
     renderizarLivros();
 };
 
-const deletarLivro = (id) => {
+const deletarLivro = (book) => {
     if(confirm('Are you sure?')){
-        console.log(`Livro ${id} removido.`);
-        myLibrary.books = myLibrary.books.filter(livro => livro.id !== id);
+        console.log(`Livro ${book.title} removido.`);
+        myLibrary.removeBook(book);
         renderizarLivros();
     }
 }

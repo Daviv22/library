@@ -21,7 +21,8 @@ export class Book {
     }
 
     editReadPages(newPages) {
-        this.pagesRead = newPages;
+        this.pagesRead = Math.min(newPages, this.numberOfPages);
+        this.isFinished = this.isBookFinished()
     }
 
     editCategories(newCategories) {

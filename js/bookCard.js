@@ -88,7 +88,7 @@ function createCardContent(book, progress, onUpdatePages) {
 
         // Só atualiza se o valor for diferente do atual e válido
         if (newValue !== book.pagesRead) {
-            onUpdatePages(book.id, newValue);
+            onUpdatePages(Number(newValue));
         }
     };
 
