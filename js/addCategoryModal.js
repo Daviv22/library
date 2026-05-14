@@ -1,4 +1,4 @@
-export function createCategoryModal({ categories, onAddCategory, onRemoveCategory, onClose }) {
+export function createCategoryModal({ categories, onAddCategory, onRemoveCategory }) {
     const modal = document.createElement('dialog');
     modal.className = 'modal';
     const modalBody = document.createElement('div');
@@ -8,7 +8,6 @@ export function createCategoryModal({ categories, onAddCategory, onRemoveCategor
 
     const header = createHeader('Gerenciar Categorias', () => {
         modal.close();
-        onClose();
     });
 
     const content = document.createElement('div');
@@ -51,7 +50,6 @@ export function createCategoryModal({ categories, onAddCategory, onRemoveCategor
     modal.addEventListener('mousedown', (e) => {
         if (e.target === modal) {
             modal.close();
-            onClose();
         }
     });
 
@@ -117,6 +115,7 @@ function createAddCategoryForm(onSubmit) {
     const input = document.createElement('input');
     input.type = 'text';
     input.placeholder = 'Digite o nome da categoria';
+    input.name = 'new_category'
     input.classList.add('flex-1', 'px-3', 'py-2', 'border', 'border-gray-300', 'rounded-lg', 'focus:ring-2', 'focus:ring-blue-500', 'focus:border-transparent');
 
     const addBtn = document.createElement('button');
