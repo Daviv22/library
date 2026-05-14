@@ -1,8 +1,10 @@
 import { createAddBookModal } from './addBookModal.js';
 import { createBookCard } from './bookCard.js';
 import { Book, Library } from './dataStructures.js';
+import {createCategoryModal} from "./addCategoryModal.js";
 
 const btnAddBook = document.getElementById('btn-add-book');
+const btnAddCategory = document.getElementById('btn-add-category');
 const myLibrary = new Library();
 let categories = ['Fantasia', 'História', 'Biografia']
 
@@ -57,4 +59,30 @@ btnAddBook.addEventListener('click', () => {
     modal.addEventListener('close', () => {
         modal.remove();
     });
+})
+
+function abrirModalCategorias() {
+    const modal = createCategoryModal({
+        categories: categories,
+        onAddCategory: (newCat) => {
+            categories.push(newCat);
+            modal.remove();
+            abrirModalCategorias();
+        },
+        onRemoveCategory: (catName) => {
+            if(confirm(`Remover categoria "${catName}"?`)) {
+                categories = categories.filter(c => c !== catName);
+
+                modal.remove();
+                abrirModalCategorias();
+            }
+        }
+    });
+
+    document.body.append(modal);
+    modal.showModal();
+}
+
+btnAddCategory.addEventListener('click', () => {
+    abrirModalCategorias();
 })
