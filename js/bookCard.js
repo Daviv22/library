@@ -16,9 +16,7 @@ export function createBookCard(book, { onToggleFavorite, onDelete, onUpdatePages
     return card;
 }
 
-/**
- * Parte de cima: Imagem, Botões de Ação e Badge de Concluído
- */
+// Parte de cima: Imagem, Botões de Ação e Badge de Concluído
 function createCardHeader(book, onToggleFavorite, onDelete) {
     const container = document.createElement('div');
     container.classList.add('relative');
@@ -80,9 +78,7 @@ function createCardHeader(book, onToggleFavorite, onDelete) {
     return container;
 }
 
-/**
- * Parte de baixo: Textos, Barra de Progresso e Categorias
- */
+//Parte de baixo: Textos, Barra de Progresso e Categorias
 function createCardContent(book, progress, onUpdatePages) {
     const container = document.createElement('div');
     container.classList.add('p-4');
@@ -156,9 +152,6 @@ function createCardContent(book, progress, onUpdatePages) {
     return container;
 }
 
-/**
- * Helper: Barra de progresso visual
- */
 function createProgressSection(progress) {
     const wrapper = document.createElement('div');
     wrapper.classList.add('mb-3');
@@ -186,9 +179,6 @@ function createProgressSection(progress) {
     return wrapper;
 }
 
-/**
- * Helper: Botões redondos com ícone
- */
 function createIconButton(iconText, onClick) {
     const btn = document.createElement('button');
     btn.classList.add('bg-white/90', 'backdrop-blur-sm', 'p-2', 'rounded-full', 'hover:bg-white', 'transition-colors');
